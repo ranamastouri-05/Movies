@@ -8,20 +8,25 @@ function Home() {
   const [filters, setFilters] = useState({
     name: '',
     rating: 0,
+    sort: 'default',
   });
+  const [activeCategory, setActiveCategory] = useState('All Movies');
   
 
   return (
     <>
       <Navbar
-        filters={filters}
-        setFilters={setFilters}
         onSearchChange={(name) =>
           setFilters((currentFilters) => ({ ...currentFilters, name }))
         }
+        onCategoryChange={setActiveCategory}
       />
 
-      <MovieList filters={filters} />
+      <MovieList
+        filters={filters}
+        setFilters={setFilters}
+        activeCategory={activeCategory}
+      />
     </>
   )
 }

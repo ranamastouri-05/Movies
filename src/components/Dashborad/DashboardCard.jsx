@@ -79,6 +79,12 @@ function DashboardCard({ movie, onEdit, onDelete }) {
           {movie.name}
         </Typography>
 
+        {movie.genre && (
+          <Typography variant="caption" sx={{ color: '#C4B5FD', display: 'block', mb: 1 }}>
+            {movie.genre}
+          </Typography>
+        )}
+
         <Typography
           variant="body2"
           sx={{

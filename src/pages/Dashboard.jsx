@@ -31,6 +31,7 @@ function Dashboard() {
   const [movie, setMovie] = useState({
       id: "",
       name: "",
+      genre: "",
       rating: "",
       description: "",
       image: "",
@@ -67,6 +68,7 @@ function Dashboard() {
     setMovie({
       id: "",
       name: "",
+      genre: "",
       rating: "",
       description: "",
       image: "",
@@ -83,6 +85,7 @@ function Dashboard() {
     setMovie({
       id: item.id,
       name: item.name,
+      genre: item.genre || "",
       rating: item.rating,
       description: item.description,
       image: item.image,
@@ -176,6 +179,18 @@ function Dashboard() {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
+                  label="Genre"
+                  value={movie.genre}
+                  onChange={(e) =>
+                    setMovie({ ...movie, genre: e.target.value })
+                  }
+                  required
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
                   label="rating"
                   type="number"
                   value={movie.rating}
@@ -228,6 +243,7 @@ function Dashboard() {
                   setMovie({
                     id: "",
                     name: "",
+                    genre: "",
                     rating: "",
                     description: "",
                     image: "",

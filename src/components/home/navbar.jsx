@@ -5,7 +5,6 @@ import SearchIcon from '@mui/icons-material/Search';
 import MovieFilterIcon from '@mui/icons-material/MovieFilter';
 import Button from '@mui/material/Button';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import Filter from './Filter';
 const categories = [
   'All Movies',
   'Action',
@@ -17,7 +16,7 @@ const categories = [
   'Horror',
 ];
 
-function Navbar({ filters, setFilters, onSearchChange, onCategoryChange }) {
+function Navbar({ onSearchChange, onCategoryChange }) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Movies');
 
@@ -62,7 +61,6 @@ function Navbar({ filters, setFilters, onSearchChange, onCategoryChange }) {
 
             <span className="search-shortcut">⌕</span>
           </div>
-          <Filter filters={filters} setFilters={setFilters} />
         </div>
 
         {/* RIGHT SIDE */}
@@ -88,7 +86,7 @@ function Navbar({ filters, setFilters, onSearchChange, onCategoryChange }) {
               },
             }}
           >
-            Admin Login
+          
           </Button>
         </div>
 

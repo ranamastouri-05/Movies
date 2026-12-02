@@ -82,26 +82,6 @@
   transition: 0.3s ease;
 }
 
-.navbar-rating-filter {
-  width: 140px;
-  flex-shrink: 0;
-}
-
-.navbar-rating-filter .MuiOutlinedInput-root {
-  height: 45px;
-  color: #ffffff;
-  background: #151821;
-  border-radius: 12px;
-}
-
-.navbar-rating-filter .MuiInputLabel-root {
-  color: #9298A8;
-}
-
-.navbar-rating-filter .MuiSvgIcon-root {
-  color: #A78BFA;
-}
-
 .navbar-search:focus-within {
   border-color: #A78BFA;
   box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);

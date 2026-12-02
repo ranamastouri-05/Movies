@@ -5,23 +5,44 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Cardd from './MovieCard';
+import Filter from './Filter';
 import { getMovies } from '../../movieStorage';
 
 
 
 
-function MovieList({ filters }) {
+function MovieList({ filters, setFilters, activeCategory }) {
 
   const [visibleMovies, setVisibleMovies] = useState(4);
   const [movies] = useState(getMovies);
+  const normalizedCategory = activeCategory
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
   const filteredMovies = movies.filter((movie) => {
     const matchesName = movie.name
       .toLowerCase()
       .includes(filters.name.trim().toLowerCase());
     const matchesRating = Number(movie.rating) >= filters.rating;
+    const matchesCategory =
+      activeCategory === 'All Movies' ||
+      (movie.genre || '')
+        .split(',')
+        .some(
+          (genre) =>
+            genre.trim().toLowerCase().replace(/[^a-z0-9]/g, '') ===
+            normalizedCategory
+        );
 
-    return matchesName && matchesRating;
+    return matchesName && matchesRating && matchesCategory;
   });
+
+  if (filters.sort === 'az') {
+    filteredMovies.sort((firstMovie, secondMovie) =>
+      firstMovie.name.localeCompare(secondMovie.name, undefined, {
+        sensitivity: 'base',
+      })
+    );
+  }
 
   const handleLoadMore = () => {
     setVisibleMovies((prev) => prev + 3);
@@ -39,35 +60,46 @@ function MovieList({ filters }) {
     >
 
       {/* Section Header */}
-      <Box sx={{ mb: 5 }}>
+      <Box
+        sx={{
+          mb: 5,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 3,
+          flexWrap: 'wrap',
+        }}
+      >
+        <Box>
+          <Typography
+            variant="overline"
+            sx={{
+              color: '#A78BFA',
+              letterSpacing: 3,
+              fontWeight: 700,
+            }}
+          >
+            EXPLORE THE COLLECTION
+          </Typography>
 
-        <Typography
-          variant="overline"
-          sx={{
-            color: '#A78BFA',
-            letterSpacing: 3,
-            fontWeight: 700,
-          }}
-        >
-          EXPLORE THE COLLECTION
-        </Typography>
+          <Typography
+            variant="h3"
+            sx={{
+              fontWeight: 800,
+              mt: 1,
+              mb: 1,
+              letterSpacing: -1,
+            }}
+          >
+            Discover Movies<span style={{ color: '#A78BFA' }}>.</span>
+          </Typography>
 
-        <Typography
-          variant="h3"
-          sx={{
-            fontWeight: 800,
-            mt: 1,
-            mb: 1,
-            letterSpacing: -1,
-          }}
-        >
-          Discover Movies<span style={{ color: '#A78BFA' }}>.</span>
-        </Typography>
+          <Typography sx={{ color: '#9298A8' }}>
+            Find your next favorite movie from our collection.
+          </Typography>
+        </Box>
 
-        <Typography sx={{ color: '#9298A8' }}>
-          Find your next favorite movie from our collection.
-        </Typography>
-
+        <Filter filters={filters} setFilters={setFilters} />
       </Box>
 
       {/* Movie Grid */}
