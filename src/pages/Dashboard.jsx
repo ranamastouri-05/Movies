@@ -9,33 +9,31 @@ import {
   Typography,
   Paper,
   Grid,
-  Card,
-  CardContent,
-  CardMedia,
-  IconButton,
   Chip,
 } from "@mui/material";
 
 import AddIcon from "@mui/icons-material/Add";
-import DeleteIcon from "@mui/icons-material/Delete";
-import EditIcon from "@mui/icons-material/Edit";
+
 import LogoutIcon from "@mui/icons-material/Logout";
 import MovieIcon from "@mui/icons-material/Movie";
+// import IconButton from "@mui/material/IconButton";
 
+import MovieListDashboard from "../components/Dashborad/ListDashboard";
 import "../style/Dashboard.css";
+import { getMovies } from "../movieStorage";
+
 
 function Dashboard() {
   const navigate = useNavigate();
 
-  const [movies, setMovies] = useState(() => {
-    return JSON.parse(localStorage.getItem("movies") || "[]");
-  });
+  const [movies, setMovies] = useState(getMovies);
 
   const [movie, setMovie] = useState({
-    title: "",
-    genre: "",
-    year: "",
-    poster: "",
+      id: "",
+      name: "",
+      rating: "",
+      description: "",
+      image: "",
   });
 
   const [editId, setEditId] = useState(null);
@@ -62,15 +60,16 @@ function Dashboard() {
     } else {
       setMovies((prev) => [
         ...prev,
-        { ...movie, id: Date.now() },
+        { ...movie, rating: Number(movie.rating), id: Date.now() },
       ]);
     }
 
     setMovie({
-      title: "",
-      genre: "",
-      year: "",
-      poster: "",
+      id: "",
+      name: "",
+      rating: "",
+      description: "",
+      image: "",
     });
   };
 
@@ -82,10 +81,11 @@ function Dashboard() {
   // Edit movie
   const editMovie = (item) => {
     setMovie({
-      title: item.title,
-      genre: item.genre,
-      year: item.year,
-      poster: item.poster,
+      id: item.id,
+      name: item.name,
+      rating: item.rating,
+      description: item.description,
+      image: item.image,
     });
 
     setEditId(item.id);
@@ -165,9 +165,9 @@ function Dashboard() {
                 <TextField
                   fullWidth
                   label="Movie Title"
-                  value={movie.title}
+                  value={movie.name}
                   onChange={(e) =>
-                    setMovie({ ...movie, title: e.target.value })
+                    setMovie({ ...movie, name: e.target.value })
                   }
                   required
                 />
@@ -176,23 +176,24 @@ function Dashboard() {
               <Grid item xs={12} md={6}>
                 <TextField
                   fullWidth
-                  label="Genre"
-                  value={movie.genre}
-                  onChange={(e) =>
-                    setMovie({ ...movie, genre: e.target.value })
-                  }
-                  required
-                />
-              </Grid>
-
-              <Grid item xs={12} md={6}>
-                <TextField
-                  fullWidth
-                  label="Release Year"
+                  label="rating"
                   type="number"
-                  value={movie.year}
+                  value={movie.rating}
                   onChange={(e) =>
-                    setMovie({ ...movie, year: e.target.value })
+                    setMovie({ ...movie, rating: e.target.value })
+                  }
+                  required
+                />
+              </Grid>
+
+              <Grid item xs={12} md={6}>
+                <TextField
+                  fullWidth
+                  label="description"
+                
+                  value={movie.description}
+                  onChange={(e) =>
+                    setMovie({ ...movie, description: e.target.value })
                   }
                   required
                 />
@@ -202,9 +203,9 @@ function Dashboard() {
                 <TextField
                   fullWidth
                   label="Poster Image URL"
-                  value={movie.poster}
+                  value={movie.image}
                   onChange={(e) =>
-                    setMovie({ ...movie, poster: e.target.value })
+                    setMovie({ ...movie, image: e.target.value })
                   }
                   required
                 />
@@ -225,10 +226,12 @@ function Dashboard() {
                 onClick={() => {
                   setEditId(null);
                   setMovie({
-                    title: "",
-                    genre: "",
-                    year: "",
-                    poster: "",
+                    id: "",
+                    name: "",
+                    rating: "",
+                    description: "",
+                    image: "",
+                 
                   });
                 }}
                 sx={{ ml: 2 }}
@@ -239,53 +242,13 @@ function Dashboard() {
           </Box>
         </Paper>
 
-        {/* MOVIES LIST */}
-        <Typography variant="h5" fontWeight="bold" mb={3}>
-          Your Movies ({movies.length})
-        </Typography>
+        <MovieListDashboard
+          movies={movies}
+          onEdit={editMovie}
+          onDelete={deleteMovie}
+        />
 
-        <Grid container spacing={3}>
-          {movies.map((item) => (
-            <Grid item xs={12} sm={6} md={4} key={item.id}>
-              <Card className="movie-card">
-
-                <CardMedia
-                  component="img"
-                  height="220"
-                  image={item.poster}
-                  alt={item.title}
-                />
-
-                <CardContent>
-                  <Typography variant="h6" fontWeight="bold">
-                    {item.title}
-                  </Typography>
-
-                  <Typography color="text.secondary">
-                    {item.genre} · {item.year}
-                  </Typography>
-
-                  <Box className="movie-actions">
-                    <IconButton
-                      color="primary"
-                      onClick={() => editMovie(item)}
-                    >
-                      <EditIcon />
-                    </IconButton>
-
-                    <IconButton
-                      color="error"
-                      onClick={() => deleteMovie(item.id)}
-                    >
-                      <DeleteIcon />
-                    </IconButton>
-                  </Box>
-                </CardContent>
-
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
+       
 
         {movies.length === 0 && (
           <Typography color="text.secondary" mt={2}>

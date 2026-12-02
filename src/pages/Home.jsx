@@ -4,12 +4,24 @@ import MovieList from '../components/home/MovieList'
 
 import Navbar from '../components/home/navbar'
 function Home() {
-  const [count, setCount] = useState(0)
+
+  const [filters, setFilters] = useState({
+    name: '',
+    rating: 0,
+  });
+  
 
   return (
     <>
-      <Navbar/>
-      <MovieList/>
+      <Navbar
+        filters={filters}
+        setFilters={setFilters}
+        onSearchChange={(name) =>
+          setFilters((currentFilters) => ({ ...currentFilters, name }))
+        }
+      />
+
+      <MovieList filters={filters} />
     </>
   )
 }

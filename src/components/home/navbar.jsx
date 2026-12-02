@@ -5,6 +5,7 @@ import SearchIcon from '@mui/icons-material/Search';
 import MovieFilterIcon from '@mui/icons-material/MovieFilter';
 import Button from '@mui/material/Button';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import Filter from './Filter';
 const categories = [
   'All Movies',
   'Action',
@@ -16,7 +17,7 @@ const categories = [
   'Horror',
 ];
 
-function Navbar({ onSearchChange, onCategoryChange }) {
+function Navbar({ filters, setFilters, onSearchChange, onCategoryChange }) {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All Movies');
 
@@ -47,18 +48,21 @@ function Navbar({ onSearchChange, onCategoryChange }) {
           </span>
         </a>
 
-        {/* SEARCH */}
-        <div className="navbar-search">
-          <SearchIcon className="search-icon" />
+        <div className="navbar-controls">
+          {/* SEARCH */}
+          <div className="navbar-search">
+            <SearchIcon className="search-icon" />
 
-          <input
-            type="text"
-            placeholder="Search your next movie..."
-            value={search}
-            onChange={handleSearch}
-          />
+            <input
+              type="text"
+              placeholder="Search your next movie..."
+              value={search}
+              onChange={handleSearch}
+            />
 
-          <span className="search-shortcut">⌕</span>
+            <span className="search-shortcut">⌕</span>
+          </div>
+          <Filter filters={filters} setFilters={setFilters} />
         </div>
 
         {/* RIGHT SIDE */}
@@ -67,6 +71,25 @@ function Navbar({ onSearchChange, onCategoryChange }) {
             <span className="status-dot"></span>
             YOUR CINEMA SPACE
           </span>
+          <Button
+            variant="outlined"
+            color="inherit"
+            startIcon={<LockOutlinedIcon />}
+            href="/login"
+            sx={{
+              borderRadius: '12px',
+              textTransform: 'none',
+              fontWeight: 600,
+              px: 2.5,
+              borderColor: 'rgba(255,255,255,0.3)',
+              '&:hover': {
+                backgroundColor: 'rgba(255,255,255,0.1)',
+                borderColor: '#fff',
+              },
+            }}
+          >
+            Admin Login
+          </Button>
         </div>
 
       </div>
@@ -89,27 +112,7 @@ function Navbar({ onSearchChange, onCategoryChange }) {
           ))}
         </nav>
       </div>
-    
-    <Button
-    variant="outlined"
-        color="inherit"
-        startIcon={<LockOutlinedIcon />}
-        href="/login"
-        sx={{
-            borderRadius: '12px',
-            textTransform: 'none',
-            fontWeight: 600,
-            px: 2.5,
-            borderColor: 'rgba(255,255,255,0.3)',
-            '&:hover': {
-            backgroundColor: 'rgba(255,255,255,0.1)',
-            borderColor: '#fff',
-            },
-        }}
-        >
-        Admin Login
-        </Button>  
- </header>
+    </header>
   );
 }
 

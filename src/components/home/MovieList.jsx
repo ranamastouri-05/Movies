@@ -5,14 +5,23 @@ import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Cardd from './MovieCard';
-import movies from '../../movie';
+import { getMovies } from '../../movieStorage';
 
 
 
 
-function MovieList() {
+function MovieList({ filters }) {
 
   const [visibleMovies, setVisibleMovies] = useState(4);
+  const [movies] = useState(getMovies);
+  const filteredMovies = movies.filter((movie) => {
+    const matchesName = movie.name
+      .toLowerCase()
+      .includes(filters.name.trim().toLowerCase());
+    const matchesRating = Number(movie.rating) >= filters.rating;
+
+    return matchesName && matchesRating;
+  });
 
   const handleLoadMore = () => {
     setVisibleMovies((prev) => prev + 3);
@@ -70,7 +79,7 @@ function MovieList() {
 
       >
 
-        {movies.slice(0, visibleMovies).map((movie) => (
+        {filteredMovies.slice(0, visibleMovies).map((movie) => (
 
           <Grid
             item
@@ -86,6 +95,12 @@ function MovieList() {
 
       </Grid>
 
+      {filteredMovies.length === 0 && (
+        <Typography sx={{ color: '#9298A8', textAlign: 'center', mt: 4 }}>
+          No movies match your filters.
+        </Typography>
+      )}
+
       {/* Load More Button */}
       <Box
         sx={{
@@ -95,7 +110,7 @@ function MovieList() {
         }}
       >
 
-        {visibleMovies < movies.length && (
+        {visibleMovies < filteredMovies.length && (
 
           <Button
             onClick={handleLoadMore}
@@ -123,7 +138,7 @@ function MovieList() {
 
         )}
 
-        {visibleMovies >= movies.length && (
+        {visibleMovies >= filteredMovies.length && filteredMovies.length > 0 && (
           <Typography sx={{ color: '#9298A8' }}>
             You've explored all movies.
           </Typography>

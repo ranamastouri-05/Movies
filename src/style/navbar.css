@@ -58,8 +58,19 @@
 
 /* ===== SEARCH BAR ===== */
 
+.navbar-controls {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
 .navbar-search {
   width: 380px;
+  max-width: 380px;
+  flex: 1;
+  min-width: 0;
   height: 45px;
   display: flex;
   align-items: center;
@@ -69,6 +80,26 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   transition: 0.3s ease;
+}
+
+.navbar-rating-filter {
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.navbar-rating-filter .MuiOutlinedInput-root {
+  height: 45px;
+  color: #ffffff;
+  background: #151821;
+  border-radius: 12px;
+}
+
+.navbar-rating-filter .MuiInputLabel-root {
+  color: #9298A8;
+}
+
+.navbar-rating-filter .MuiSvgIcon-root {
+  color: #A78BFA;
 }
 
 .navbar-search:focus-within {
@@ -106,6 +137,7 @@
 .navbar-right {
   display: flex;
   align-items: center;
+  gap: 18px;
 }
 
 .navbar-status {
@@ -217,10 +249,18 @@
     font-size: 18px;
   }
 
-  .navbar-search {
-    width: 100%;
-    box-sizing: border-box;
+  .navbar-controls {
     order: 2;
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .navbar-search {
+    width: auto;
+  }
+
+  .navbar-right {
+    order: 1;
   }
 
   .category-section {
